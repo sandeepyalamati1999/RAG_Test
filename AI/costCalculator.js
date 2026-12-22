@@ -1,5 +1,5 @@
-const config = require('../config/env');
-const { getPricingForModel } = require('../config/pricing');
+const config = require('../backend/config/env');
+const { getPricingForModel } = require('./pricing');
 
 function round(value, digits = 6) {
   const f = 10 ** digits;
@@ -7,7 +7,7 @@ function round(value, digits = 6) {
 }
 
 /**
- * Direct API cost, from the pricing table in config/pricing.js.
+ * Direct API cost, from the pricing table in AI/pricing.js.
  * Local Ollama models cost 0. For a priced model without usage data the cost is
  * unknown, so it returns null instead of guessing.
  */

@@ -1,0 +1,11 @@
+{
+  "name": "local-llm-playground-ai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI and RAG code for the Local LLM Playground",
+  "type": "commonjs",
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "pdf-parse": "^2.4.5"
+  }
+}

@@ -3,7 +3,8 @@ const cors = require('cors');
 const config = require('./config/env');
 const { connectDB, isDbConnected } = require('./config/db');
 const llmRoutes = require('./routes/llmRoutes');
-const ollamaService = require('./services/ollamaService');
+const documentRoutes = require('./routes/documentRoutes');
+const ollamaService = require('../AI/ollamaService');
 const { notFound, errorHandler } = require('./utils/errorHandler');
 
 const app = express();
@@ -27,6 +28,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/llm', llmRoutes);
+app.use('/api/documents', documentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

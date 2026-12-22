@@ -116,4 +116,12 @@ export const api = {
   },
   getLog: (id) => request(`/llm/logs/${encodeURIComponent(id)}`),
   getUsage: () => request('/llm/usage'),
+  getDocuments: () => request('/documents'),
+  getDocumentUrl: (id) => `${API_BASE}/api/documents/${id}/file`,
+  uploadDocument: (file) => {
+    const body = new FormData();
+    body.append('file', file);
+    // Empty headers let the browser set the multipart content type.
+    return request('/documents', { method: 'POST', headers: {}, body });
+  },
 };

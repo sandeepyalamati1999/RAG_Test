@@ -35,13 +35,14 @@ local infrastructure estimate.
 
 ```
 RAG_TEST/
+├── AI/                all AI code: llmController, ollamaService, tokenUsage, costCalculator, pricing, ndjson, textExtractor
 ├── backend/
-│   ├── config/        env.js (settings), db.js (MongoDB connection), pricing.js (model pricing)
-│   ├── controllers/   llmController.js (request handlers)
-│   ├── models/        RequestLog.js (Mongoose schema)
-│   ├── routes/        llmRoutes.js
-│   ├── services/      ollamaService.js, logService.js, usageService.js
-│   ├── utils/         AppError, validators, tokenUsage, costCalculator, ndjson, errorHandler
+│   ├── config/        env.js (settings), db.js (MongoDB connection)
+│   ├── controllers/   documentController.js (upload, list and view documents)
+│   ├── models/        RequestLog.js, Document.js (Mongoose schemas)
+│   ├── routes/        llmRoutes.js, documentRoutes.js
+│   ├── services/      logService.js, usageService.js
+│   ├── utils/         AppError, validators, upload, errorHandler
 │   ├── tests/         unit tests (node:test)
 │   ├── .env.example
 │   └── server.js
@@ -69,13 +70,16 @@ RAG_TEST/
 ## Getting started
 
 ```bash
-# 1. Backend
+# 1. AI packages (once)
+cd AI && npm install && cd ..
+
+# 2. Backend
 cd backend
 cp .env.example .env      # then adjust if needed
 npm install
 npm run dev               # http://localhost:5000  (npm start for no auto-reload)
 
-# 2. Frontend (in a second terminal)
+# 3. Frontend (in a second terminal)
 cd frontend
 npm install
 npm run dev               # http://localhost:5173
@@ -173,7 +177,7 @@ time, so it is slower.
 - *Direct API cost* is always ₹0 for local Ollama models.
 - *Infrastructure estimate* is optional and kept separate: model execution hours × `INFRA_COST_PER_HOUR`.
 - To track a paid cloud provider later, add its **official** per-1M-token prices to
-  `backend/config/pricing.js`. No prices are invented or included.
+  `AI/pricing.js`. No prices are invented or included.
 
 **Logging:** both successful and failed generations are saved. If MongoDB is down, generation still
 works: the response comes back with `logged: false` and a warning, and is never reported as a failure.

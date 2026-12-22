@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createLineSplitter } = require('../utils/ndjson');
+const { createLineSplitter } = require('../../AI/ndjson');
 
 test('returns only complete lines and buffers partial ones across chunks', () => {
   const s = createLineSplitter();
