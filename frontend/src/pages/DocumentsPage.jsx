@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
 import Alert from '../components/Alert';
 import Spinner from '../components/Spinner';
+import StatusBadge from '../components/StatusBadge';
 import { formatDate } from '../utils/format';
 
 export default function DocumentsPage() {
@@ -14,6 +15,15 @@ export default function DocumentsPage() {
   useEffect(() => {
     api.getDocuments().then(setDocuments).catch((err) => setError(err.message));
   }, []);
+
+  // While a document is being processed, check again every 2 seconds.
+  useEffect(() => {
+    if (!documents?.some((doc) => doc.status === 'processing')) return;
+    const id = setTimeout(() => {
+      api.getDocuments().then(setDocuments).catch((err) => setError(err.message));
+    }, 2000);
+    return () => clearTimeout(id);
+  }, [documents]);
 
   function handleDrop(e) {
     e.preventDefault();
@@ -78,6 +88,8 @@ export default function DocumentsPage() {
                 <tr>
                   <th>Name</th>
                   <th className="num">Size</th>
+                  <th>Status</th>
+                  <th className="num">Chunks</th>
                   <th>Uploaded</th>
                   <th />
                 </tr>
@@ -87,6 +99,8 @@ export default function DocumentsPage() {
                   <tr key={doc._id}>
                     <td>{doc.originalName}</td>
                     <td className="num">{(doc.size / 1024).toFixed(1)} KB</td>
+                    <td title={doc.errorMessage || ''}>{doc.status && <StatusBadge status={doc.status} />}</td>
+                    <td className="num">{doc.chunkCount ?? ''}</td>
                     <td className="nowrap">{formatDate(doc.createdAt)}</td>
                     <td>
                       <a className="btn btn-link" href={api.getDocumentUrl(doc._id)} target="_blank" rel="noreferrer">

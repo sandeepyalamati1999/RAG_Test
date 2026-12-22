@@ -4,7 +4,11 @@
   "version": "1.0.0",
   "description": "AI and RAG code for the Local LLM Playground",
   "type": "commonjs",
+  "scripts": {
+    "ingest": "node ingestAll.js"
+  },
   "dependencies": {
+    "@qdrant/js-client-rest": "^1.18.0",
     "mammoth": "^1.13.1",
     "pdf-parse": "^2.4.5"
   }

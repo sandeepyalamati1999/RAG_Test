@@ -7,8 +7,7 @@ token usage tracking and cost tracking.
 - **Backend:** Node.js + Express + MongoDB/Mongoose (`backend/`)
 - **LLM:** Ollama local API (`llama3.2:3b` for text generation)
 
-`bge-m3:latest` is kept available for a future embeddings/RAG step (configured as `EMBEDDING_MODEL`)
-but is **not used yet**.
+`bge-m3:latest` (configured as `EMBEDDING_MODEL`) turns uploaded documents into vectors, stored in Qdrant.
 
 ---
 
@@ -35,7 +34,8 @@ local infrastructure estimate.
 
 ```
 RAG_TEST/
-├── AI/                all AI code: llmController, ollamaService, tokenUsage, costCalculator, pricing, ndjson, textExtractor
+├── AI/                all AI code: llmController, ollamaService, tokenUsage, costCalculator, pricing, ndjson, textExtractor, chunker, embeddingService,
+│                      vectorStore, ingestService, ingestAll
 ├── backend/
 │   ├── config/        env.js (settings), db.js (MongoDB connection)
 │   ├── controllers/   documentController.js (upload, list and view documents)
@@ -70,6 +70,9 @@ RAG_TEST/
 ## Getting started
 
 ```bash
+# 0. Vector database (Qdrant, needs Docker). Dashboard: http://localhost:6335/dashboard
+docker compose up -d
+
 # 1. AI packages (once)
 cd AI && npm install && cd ..
 
@@ -96,7 +99,9 @@ Open **http://localhost:5173**.
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/local_llm_playground` | MongoDB connection string |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API URL |
 | `DEFAULT_MODEL` | `llama3.2:3b` | Model preselected in the UI / used when none is sent |
-| `EMBEDDING_MODEL` | `bge-m3:latest` | Reserved for future RAG work (unused) |
+| `EMBEDDING_MODEL` | `bge-m3:latest` | Turns document chunks into vectors |
+| `VECTOR_DB_URL` | `http://localhost:6335` | Qdrant (vector database) URL |
+| `VECTOR_COLLECTION` | `document_chunks` | Qdrant collection that holds the chunks |
 | `OLLAMA_TIMEOUT_MS` | `120000` | Generation timeout |
 | `MAX_PROMPT_LENGTH` | `20000` | Max prompt length in characters |
 | `COST_CURRENCY` | `INR` | Currency label for costs |
@@ -218,5 +223,5 @@ To clear all logged requests:
 
 - Single-turn prompts (no chat history or system prompt).
 - A stopped or failed stream has no token counts, because Ollama only reports usage when generation finishes.
-- No RAG/embeddings yet; `bge-m3:latest` is reserved for that.
+- Uploaded documents are chunked, embedded and stored in Qdrant, but questions do not use them yet.
 - No authentication (intended for local use only).

@@ -6,6 +6,7 @@ const Document = require('../models/Document');
 const AppError = require('../utils/AppError');
 const { assertDb } = require('../services/logService');
 const { UPLOAD_DIR } = require('../utils/upload');
+const { ingestDocument } = require('../../AI/ingestService');
 
 function checkDb(req, res, next) {
   assertDb();
@@ -19,6 +20,9 @@ async function uploadDocument(req, res) {
   const { originalname, filename, size } = req.file;
   const document = await Document.create({ originalName: originalname, storedName: filename, size });
   res.status(201).json({ success: true, data: document });
+
+  // Runs in the background, so the user does not wait. The status shows the progress.
+  ingestDocument(document);
 }
 
 // GET /api/documents

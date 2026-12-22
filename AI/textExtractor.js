@@ -43,7 +43,8 @@ async function extractText(filePath) {
   try {
     text = cleanText(await readFile(filePath));
   } catch (err) {
-    throw new AppError(`Could not read the file: ${err.message}`, 422, 'EXTRACTION_FAILED');
+    const reason = err.code === 'ENOENT' ? 'the file is missing.' : err.message;
+    throw new AppError(`Could not read the file: ${reason}`, 422, 'EXTRACTION_FAILED');
   }
 
   if (!text) throw new AppError('No text found. The file may be empty or a scanned image.', 422, 'NO_TEXT_FOUND');

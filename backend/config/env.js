@@ -26,8 +26,13 @@ const config = {
   ollama: {
     baseUrl: (process.env.OLLAMA_BASE_URL || 'http://localhost:11434').replace(/\/+$/, ''),
     defaultModel: process.env.DEFAULT_MODEL || 'llama3.2:3b',
-    embeddingModel: process.env.EMBEDDING_MODEL || 'bge-m3:latest', // reserved for future RAG work
+    embeddingModel: process.env.EMBEDDING_MODEL || 'bge-m3:latest',
     timeoutMs: toNumber(process.env.OLLAMA_TIMEOUT_MS, 120000),
+  },
+
+  vectorDb: {
+    url: process.env.VECTOR_DB_URL || 'http://localhost:6335',
+    collection: process.env.VECTOR_COLLECTION || 'document_chunks',
   },
 
   maxPromptLength: toNumber(process.env.MAX_PROMPT_LENGTH, 20000),

@@ -41,7 +41,6 @@ async function ollamaFetch(path, options = {}, timeout = timeoutMs) {
 
   let body = null;
   const text = await res.text();
-  console.log('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>text' , JSON.parse(text))
   try {
     body = text ? JSON.parse(text) : null;
   } catch {
@@ -62,7 +61,6 @@ async function listModels() {
     if (!ok) {
       throw new AppError(`Ollama returned HTTP ${status} while listing models.`, 502, 'OLLAMA_ERROR');
     }
-    console.log('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>' , body)
     const models = (body && body.models) || [];
     const result = { textModels: [], embeddingModels: [], cloudModels: [] };
 
@@ -209,6 +207,23 @@ async function generateStream({ model, prompt, signal, onStart, onChunk }) {
   }
 }
 
+/** Turn a list of texts into embedding vectors (one vector per text, same order). */
+async function embed({ model, texts }) {
+  try {
+    const { ok, status, body } = await ollamaFetch('/api/embed', {
+      method: 'POST',
+      body: JSON.stringify({ model, input: texts }),
+    });
+    if (status === 404) throw ollamaHttpError(status, body, model);
+    if (!ok || body?.embeddings?.length !== texts.length) {
+      throw new AppError(`Could not create embeddings: ${body?.error || 'unexpected response from Ollama'}`, 502, 'EMBEDDING_FAILED');
+    }
+    return body.embeddings;
+  } catch (err) {
+    throw toAppError(err, model);
+  }
+}
+
 /** Quick connectivity check used by the health endpoint. */
 async function ping() {
   try {
@@ -219,4 +234,4 @@ async function ping() {
   }
 }
 
-module.exports = { listModels, assertModelUsable, generate, generateStream, ping };
+module.exports = { listModels, assertModelUsable, generate, generateStream, embed, ping };

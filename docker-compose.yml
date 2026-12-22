@@ -1,0 +1,14 @@
+name: rag_test
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.18.3
+    container_name: rag_test_qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6335:6333" # 6333 is used by another project
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:
