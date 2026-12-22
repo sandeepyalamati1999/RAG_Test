@@ -2,9 +2,9 @@
  * Thin client around the local Ollama HTTP API.
  * Uses Node's built-in fetch (Node 18+), so no extra HTTP library is needed.
  */
-const config = require('../config/env');
-const AppError = require('../utils/AppError');
-const { createLineSplitter } = require('../utils/ndjson');
+const config = require('../backend/config/env');
+const AppError = require('../backend/utils/AppError');
+const { createLineSplitter } = require('./ndjson');
 
 const { baseUrl, timeoutMs } = config.ollama;
 

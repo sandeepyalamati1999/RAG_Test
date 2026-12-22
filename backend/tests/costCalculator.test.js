@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { MODEL_PRICING } = require('../config/pricing');
-const { calculateApiCost } = require('../utils/costCalculator');
+const { MODEL_PRICING } = require('../../AI/pricing');
+const { calculateApiCost } = require('../../AI/costCalculator');
 
 test('local Ollama models have zero API cost', () => {
   const cost = calculateApiCost('llama3.2:3b', { inputTokens: 10, outputTokens: 20, usageAvailable: true });

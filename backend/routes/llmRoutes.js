@@ -1,5 +1,5 @@
 const express = require('express');
-const controller = require('../controllers/llmController');
+const controller = require('../../AI/llmController');
 
 const router = express.Router();
 

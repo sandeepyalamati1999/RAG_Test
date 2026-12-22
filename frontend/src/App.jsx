@@ -4,11 +4,13 @@ import TabNav from './components/TabNav';
 import PlaygroundPage from './pages/PlaygroundPage';
 import DashboardPage from './pages/DashboardPage';
 import LogsPage from './pages/LogsPage';
+import DocumentsPage from './pages/DocumentsPage';
 
 const TABS = [
   { id: 'playground', label: 'Playground' },
   { id: 'dashboard', label: 'Usage Dashboard' },
   { id: 'logs', label: 'Request Logs' },
+  { id: 'documents', label: 'Document Upload' },
 ];
 
 function HealthIndicator() {
@@ -62,6 +64,7 @@ export default function App() {
         {/* Dashboard and logs re-mount on each visit so they always show fresh data. */}
         {tab === 'dashboard' && <DashboardPage />}
         {tab === 'logs' && <LogsPage />}
+        {tab === 'documents' && <DocumentsPage />}
       </main>
     </div>
   );

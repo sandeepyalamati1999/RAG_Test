@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { extractUsage, extractMetrics, nsToMs } = require('../utils/tokenUsage');
+const { extractUsage, extractMetrics, nsToMs } = require('../../AI/tokenUsage');
 
 test('extracts real token counts and sums total', () => {
   const usage = extractUsage({ prompt_eval_count: 31, eval_count: 120 });

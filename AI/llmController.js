@@ -1,11 +1,11 @@
 const { randomUUID } = require('crypto');
-const config = require('../config/env');
-const ollamaService = require('../services/ollamaService');
-const logService = require('../services/logService');
-const usageService = require('../services/usageService');
-const { extractUsage, extractMetrics, nsToMs } = require('../utils/tokenUsage');
-const { calculateApiCost, calculateInfraCost } = require('../utils/costCalculator');
-const { validateGenerateBody, validateLogsQuery } = require('../utils/validators');
+const config = require('../backend/config/env');
+const ollamaService = require('./ollamaService');
+const logService = require('../backend/services/logService');
+const usageService = require('../backend/services/usageService');
+const { extractUsage, extractMetrics, nsToMs } = require('./tokenUsage');
+const { calculateApiCost, calculateInfraCost } = require('./costCalculator');
+const { validateGenerateBody, validateLogsQuery } = require('../backend/utils/validators');
 
 // ---------------------------------------------------------------------------
 // Helpers shared by the normal and the streaming generate paths
