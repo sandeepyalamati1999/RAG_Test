@@ -5,7 +5,8 @@
   "description": "AI and RAG code for the Local LLM Playground",
   "type": "commonjs",
   "scripts": {
-    "ingest": "node ingestAll.js"
+    "ingest": "node ingestAll.js",
+    "ask": "node ask.js"
   },
   "dependencies": {
     "@qdrant/js-client-rest": "^1.18.0",

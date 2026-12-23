@@ -114,11 +114,11 @@ function ollamaHttpError(status, body, model) {
 }
 
 /** Non-streaming text generation. Returns Ollama's raw JSON (response text + metadata). */
-async function generate({ model, prompt }) {
+async function generate({ model, prompt, options }) {
   try {
     const { ok, status, body } = await ollamaFetch('/api/generate', {
       method: 'POST',
-      body: JSON.stringify({ model, prompt, stream: false }),
+      body: JSON.stringify({ model, prompt, options, stream: false }),
     });
 
     if (!ok) throw ollamaHttpError(status, body, model);

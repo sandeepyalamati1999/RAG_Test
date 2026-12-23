@@ -116,6 +116,7 @@ export const api = {
   },
   getLog: (id) => request(`/llm/logs/${encodeURIComponent(id)}`),
   getUsage: () => request('/llm/usage'),
+  askDocuments: (question) => request('/rag/ask', { method: 'POST', body: JSON.stringify({ question }) }),
   getDocuments: () => request('/documents'),
   getDocumentUrl: (id) => `${API_BASE}/api/documents/${id}/file`,
   uploadDocument: (file) => {

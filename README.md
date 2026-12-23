@@ -13,11 +13,13 @@ token usage tracking and cost tracking.
 
 ## Features
 
-**Playground:** pick an installed model, enter a prompt, generate a response, copy it. With
-**Stream response** on (the default), text appears as it is generated and a **Stop** button cancels
-the generation, keeping the partial text. Each
-successful request shows the model, input/output/total tokens, response time and estimated API cost,
-plus an Ollama timing breakdown (model load, prompt evaluation, generation).
+**Playground:** a chat with the default model (`DEFAULT_MODEL`). Text appears as it is generated, a **Stop**
+button cancels the generation and keeps the partial text, and answers can be copied. Tokens, timings and
+cost of each request are in **Request Logs**.
+
+**Document Upload:** upload PDF, DOCX and TXT files. They are split into chunks and stored in Qdrant.
+
+**Ask AI:** a chat that answers only from the uploaded documents and lists the document parts it used.
 
 **Usage Dashboard:** totals calculated from MongoDB: total/successful/failed requests, input/output/total
 tokens, total estimated API cost, average response time, total model execution time and an optional
@@ -35,12 +37,12 @@ local infrastructure estimate.
 ```
 RAG_TEST/
 ├── AI/                all AI code: llmController, ollamaService, tokenUsage, costCalculator, pricing, ndjson, textExtractor, chunker, embeddingService,
-│                      vectorStore, ingestService, ingestAll
+│                      vectorStore, ingestService, ingestAll, retriever, ragService, ragController, ask
 ├── backend/
 │   ├── config/        env.js (settings), db.js (MongoDB connection)
 │   ├── controllers/   documentController.js (upload, list and view documents)
 │   ├── models/        RequestLog.js, Document.js (Mongoose schemas)
-│   ├── routes/        llmRoutes.js, documentRoutes.js
+│   ├── routes/        llmRoutes.js, documentRoutes.js, ragRoutes.js
 │   ├── services/      logService.js, usageService.js
 │   ├── utils/         AppError, validators, upload, errorHandler
 │   ├── tests/         unit tests (node:test)
@@ -48,8 +50,8 @@ RAG_TEST/
 │   └── server.js
 ├── frontend/
 │   ├── src/
-│   │   ├── components/   reusable UI pieces (ModelSelector, ResponsePanel, LogsTable, …)
-│   │   ├── pages/        PlaygroundPage, DashboardPage, LogsPage
+│   │   ├── components/   reusable UI pieces (Chat, ChatAnswer, LogsTable, …)
+│   │   ├── pages/        PlaygroundPage, DashboardPage, LogsPage, DocumentsPage, AskPage
 │   │   ├── services/     api.js (all backend calls)
 │   │   ├── utils/        format.js (display helpers)
 │   │   ├── App.jsx
@@ -98,7 +100,7 @@ Open **http://localhost:5173**.
 | `CORS_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s), comma-separated |
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/local_llm_playground` | MongoDB connection string |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API URL |
-| `DEFAULT_MODEL` | `llama3.2:3b` | Model preselected in the UI / used when none is sent |
+| `DEFAULT_MODEL` | `llama3.2:3b` | Model used by the Playground and Ask AI |
 | `EMBEDDING_MODEL` | `bge-m3:latest` | Turns document chunks into vectors |
 | `VECTOR_DB_URL` | `http://localhost:6335` | Qdrant (vector database) URL |
 | `VECTOR_COLLECTION` | `document_chunks` | Qdrant collection that holds the chunks |
@@ -128,6 +130,7 @@ All responses have the form `{ "success": true, "data": … }` or
 | `GET` | `/api/llm/logs?page=1&limit=10&model=&status=` | Paginated logs (newest first). `status` = `success` or `failed`; `limit` ≤ 100. |
 | `GET` | `/api/llm/logs/:id` | One log, by `requestId` (UUID) or MongoDB `_id`. |
 | `GET` | `/api/llm/usage` | Aggregated usage statistics. |
+| `POST` | `/api/rag/ask` | Body `{ "question": "..." }`. Answers from the uploaded documents and returns the source chunks. |
 | `GET` | `/api/health` | API / MongoDB / Ollama status. |
 
 Example:
@@ -223,5 +226,5 @@ To clear all logged requests:
 
 - Single-turn prompts (no chat history or system prompt).
 - A stopped or failed stream has no token counts, because Ollama only reports usage when generation finishes.
-- Uploaded documents are chunked, embedded and stored in Qdrant, but questions do not use them yet.
+- Ask AI questions are not saved in the request logs. They also work in the terminal: `cd AI && npm run ask -- "your question"`.
 - No authentication (intended for local use only).

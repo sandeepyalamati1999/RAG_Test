@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; overflow-x: clip; }
 h1, h2, h3 { margin: 0; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
@@ -70,6 +70,23 @@ select:disabled, textarea:disabled { background: #f3f4f6; }
 .dropzone input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .dropzone-hint { font-size: 0.8rem; color: var(--muted); }
 .upload-actions { justify-content: flex-end; margin-top: 1rem; }
+
+/* Ask AI chat */
+.chat { display: flex; flex-direction: column; width: 100%; max-width: 768px; height: calc(100vh - 230px); min-height: 360px; margin: 0 auto; }
+.chat-empty { justify-content: center; }
+.chat-title { text-align: center; font-size: 1.5rem; font-weight: 400; margin-bottom: 1.75rem; }
+/* Full window width, so the scrollbar sits at the right edge; .chat-list keeps the messages centred. */
+.chat-messages { flex: 1; min-height: 0; width: 100vw; margin-left: calc(50% - 50vw); overflow-y: auto; scrollbar-gutter: stable both-edges; }
+.chat-list { display: flex; flex-direction: column; gap: 1.5rem; max-width: calc(768px + 2rem); margin: 0 auto; padding: 0.25rem 1rem 1rem; }
+.chat-question { align-self: flex-end; max-width: 80%; background: var(--primary); color: #fff; padding: 0.6rem 1rem; border-radius: 22px; }
+.chat-question, .chat-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-input { display: flex; align-items: flex-end; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow); padding: 0.45rem 0.45rem 0.45rem 1.25rem; }
+.chat-input:focus-within { border-color: var(--primary); }
+.chat-input textarea { flex: 1; min-width: 0; min-height: 36px; max-height: 180px; field-sizing: content; resize: none; border: none; outline: none; background: none; padding: 6px 0; }
+.chat-input button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border: none; border-radius: 50%; background: var(--primary); color: #fff; cursor: pointer; }
+.chat-input button:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.chat-copy { padding-left: 0; }
+.chat-note { margin: 0.5rem 0 0; text-align: center; font-size: 0.75rem; color: var(--muted); }
 
 /* Buttons */
 .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
@@ -155,6 +172,11 @@ select:disabled, textarea:disabled { background: #f3f4f6; }
 /* Modal */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
 .modal { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; width: min(760px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); }
+
+/* The header wraps onto two lines here, so the chat needs to be shorter. */
+@media (max-width: 720px) {
+  .chat { height: calc(100vh - 275px); }
+}
 
 @media (max-width: 600px) {
   .header h1 { font-size: 1.3rem; }

@@ -4,6 +4,7 @@ const config = require('./config/env');
 const { connectDB, isDbConnected } = require('./config/db');
 const llmRoutes = require('./routes/llmRoutes');
 const documentRoutes = require('./routes/documentRoutes');
+const ragRoutes = require('./routes/ragRoutes');
 const ollamaService = require('../AI/ollamaService');
 const { notFound, errorHandler } = require('./utils/errorHandler');
 
@@ -29,6 +30,7 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/llm', llmRoutes);
 app.use('/api/documents', documentRoutes);
+app.use('/api/rag', ragRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

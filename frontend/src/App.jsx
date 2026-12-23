@@ -5,12 +5,14 @@ import PlaygroundPage from './pages/PlaygroundPage';
 import DashboardPage from './pages/DashboardPage';
 import LogsPage from './pages/LogsPage';
 import DocumentsPage from './pages/DocumentsPage';
+import AskPage from './pages/AskPage';
 
 const TABS = [
   { id: 'playground', label: 'Playground' },
   { id: 'dashboard', label: 'Usage Dashboard' },
   { id: 'logs', label: 'Request Logs' },
   { id: 'documents', label: 'Document Upload' },
+  { id: 'ask', label: 'Ask AI' },
 ];
 
 function HealthIndicator() {
@@ -60,6 +62,10 @@ export default function App() {
         {/* The playground stays mounted so your prompt and response survive tab switches. */}
         <div hidden={tab !== 'playground'}>
           <PlaygroundPage />
+        </div>
+        {/* Ask AI also stays mounted, so an answer is not lost while it is being written. */}
+        <div hidden={tab !== 'ask'}>
+          <AskPage />
         </div>
         {/* Dashboard and logs re-mount on each visit so they always show fresh data. */}
         {tab === 'dashboard' && <DashboardPage />}
